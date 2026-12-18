@@ -16,6 +16,7 @@ Note: Generated Riverpod/Freezed/JsonSerializable files (`.g.dart`, `.freezed.da
 | `flutter analyze` | `No issues found!` | 135 issues (14 errors, 2 warnings, 119 infos) | `No issues found!` |
 | `flutter test --concurrency=1` | 317 passed, 0 failed | 314 passed, 3 failed | 317 passed, 0 failed |
 | `flutter build apk --debug --flavor default` | — | Failed (AGP 9 DSL / Dart API breaks) | Built `app-default-debug.apk` |
+| `flutter build ios --no-codesign` | — | — | Built `Runner.app` (29.9MB) |
 | `pod install --repo-update` (macOS) | — | Failed (iOS 13.0 < Flutter min 15.0) | Succeeded (`platform :ios, '15.0'`) |
 
 ---
@@ -46,9 +47,10 @@ Note: Generated Riverpod/Freezed/JsonSerializable files (`.g.dart`, `.freezed.da
    - Migrated `kotlinOptions { jvmTarget = ... }` to top-level `kotlin { compilerOptions { jvmTarget = JvmTarget.JVM_17 } }`, replaced deprecated `proguard-android.txt` with `proguard-android-optimize.txt`, and set `compileSdk = 37` (required by `flutter_local_notifications` and `permission_handler_android`) in `android/app/build.gradle.kts`.
    - Verified `flutter build apk --debug --flavor default` succeeds.
 
-4. **iOS Podfile & Pods** (`8c4f26c`)
+4. **iOS Podfile, Pods & Build** (`8c4f26c` + iOS SPM update)
    - Bumped `platform :ios` and `IPHONEOS_DEPLOYMENT_TARGET` from `13.0` to `15.0` in `ios/Podfile` (Flutter 3.50.2 requires iOS 15.0+).
    - Ran `flutter precache --ios` and `pod install --repo-update` on macOS (Xcode 26.2, CocoaPods 1.16.2).
+   - Verified `flutter build ios --no-codesign` succeeded (`build/ios/iphoneos/Runner.app`, 29.9MB), including Flutter's Swift Package Manager integration and `AppFrameworkInfo.plist` update to iOS 15.0.
 
 ---
 
