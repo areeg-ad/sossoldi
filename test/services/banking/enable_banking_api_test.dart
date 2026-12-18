@@ -329,7 +329,7 @@ void main() {
         (2028, 2, 29, '2028-02-29'),
       ];
       for (final zone in ['Europe/Rome', 'America/Los_Angeles', 'UTC']) {
-        final location = tz.getLocation(zone);
+        final location = zone == 'UTC' ? tz.UTC : tz.getLocation(zone);
         for (final (year, month, day, expected) in cases) {
           final from = tz.TZDateTime(location, year, month, day);
           final to = tz.TZDateTime(location, year, month, day, 23, 30);

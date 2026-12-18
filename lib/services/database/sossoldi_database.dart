@@ -130,7 +130,7 @@ class SossoldiDatabase {
     }
 
     // Convert to CSV string
-    String csv = const ListToCsvConverter().convert(allData);
+    String csv = Csv().encode(allData);
 
     return csv;
   }

@@ -93,8 +93,8 @@ class _HardcodedStringFinder extends RecursiveAstVisitor<void> {
       child = parent!;
       parent = parent.parent;
     }
-    if (parent is NamedExpression) {
-      return textArguments.contains(parent.name.label.name) &&
+    if (parent is NamedArgument) {
+      return textArguments.contains(parent.name.lexeme) &&
           !_isDeveloperMessage(_calleeName(parent.parent?.parent));
     }
     if (parent is ArgumentList) {

@@ -45,10 +45,10 @@ class MoneyManagerReader {
   const MoneyManagerReader._();
 
   static List<List<String>> readCsv(String content) {
-    final rows = const CsvToListConverter(
-      eol: '\n',
-      shouldParseNumbers: false,
-    ).convert(content.replaceAll('\r\n', '\n'));
+    final rows = Csv(
+      lineDelimiter: '\n',
+      dynamicTyping: false,
+    ).decode(content.replaceAll('\r\n', '\n'));
     return [
       for (final row in rows) [for (final cell in row) cell.toString()],
     ];

@@ -197,11 +197,12 @@ class SossoldiCsvReader {
   ) => SossoldiCsvReader._(db)._read(content);
 
   Future<Map<String, List<CsvImportRow>>> _read(String content) async {
-    final rows = CsvToListConverter(
+    final rows = Csv(
       fieldDelimiter: _delimiter(content),
-      eol: '\n',
-      shouldParseNumbers: false,
-    ).convert(content).map((r) => [for (final c in r) c.toString()]).toList();
+      lineDelimiter: '\n',
+      autoDetect: false,
+      dynamicTyping: false,
+    ).decode(content).map((r) => [for (final c in r) c.toString()]).toList();
 
     if (rows.isEmpty || rows.first.every((c) => c.trim().isEmpty)) {
       _fail(CsvImportError.fileEmpty, 'The file is empty.');

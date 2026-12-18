@@ -1,6 +1,6 @@
 import 'dart:io';
 import 'dart:typed_data';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:device_info_plus/device_info_plus.dart';
@@ -43,14 +43,13 @@ class BackupFilePicker {
     }
 
     try {
-      FilePickerResult? result = await FilePicker.platform.pickFiles(
+      final PlatformFile? file = await FilePicker.pickFile(
         type: extensions == null ? FileType.any : FileType.custom,
         allowedExtensions: extensions,
-        allowMultiple: false,
       );
 
-      if (result != null && result.files.isNotEmpty) {
-        return File(result.files.first.path!);
+      if (file?.path != null) {
+        return File(file!.path!);
       }
     } catch (e) {
       if (context.mounted) {
@@ -77,15 +76,19 @@ class BackupFilePicker {
       // On Android and iOS the plugin writes the bytes itself (through the
       // system document picker, which works in any folder); on desktop it
       // only returns the chosen path.
-      final String? path = await FilePicker.platform.saveFile(
+      final Uri? uri = await FilePicker.saveFile(
         dialogTitle: 'Save export',
         fileName: fileName,
         bytes: data,
       );
-      if (path == null) return; // User canceled the picker
+      if (uri == null) return; // User canceled the picker
+
+      final String path = uri.scheme == 'file'
+          ? uri.toFilePath()
+          : uri.toString();
 
       if (!Platform.isAndroid && !Platform.isIOS) {
-        await File(path).writeAsBytes(data, flush: true);
+        await File.fromUri(uri).writeAsBytes(data, flush: true);
       }
 
       if (context.mounted) {

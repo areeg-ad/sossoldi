@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -39,7 +39,7 @@ var collaborators = const [
 ];
 
 // Cycles through the category colour palette for visual variety.
-IconData _platformIcon(String url) {
+FaIconData _platformIcon(String url) {
   if (url.contains('github.com')) return FontAwesomeIcons.github;
   if (url.contains('linkedin.com')) return FontAwesomeIcons.linkedin;
   return FontAwesomeIcons.globe;
