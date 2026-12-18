@@ -75,6 +75,6 @@ Note: Generated Riverpod/Freezed/JsonSerializable files (`.g.dart`, `.freezed.da
 ## Verification
 
 - Android: `flutter build apk --debug --flavor default` succeeded; app run on an emulator (dashboard, new transaction, graphs, accounts reorder persisted, import/export screen opens).
-- iOS: `pod install --repo-update` succeeded; debug app launched on the iPhone 16 Pro simulator (onboarding, dashboard, new transaction, graphs, accounts reorder, import/export screen opens). Release/device builds not run.
-- Not run: CSV import/export end to end, physical devices, release builds.
+- iOS: `pod install --repo-update` succeeded; `flutter build ios --no-codesign` built `Runner.app` (29.9MB); debug app launched on the iPhone 16 Pro simulator (onboarding, dashboard, new transaction, graphs, accounts reorder, import/export screen opens). Physical devices and signed/store builds not run.
+- Not run: CSV import/export end to end, physical devices, signed/store builds.
 - Screenshots use the app's demo data (see [`screenshots/`](screenshots/)).
