@@ -13,34 +13,34 @@ dependencies:
     sdk: flutter
 
   analyzer_plugin: ^0.14.21
-  app_links: ^6.3.0
+  app_links: ^7.2.2
   archive: ^4.0.9
   collection: ^1.19.1
   csv: ^6.0.0
   cupertino_icons: ^1.0.8
   dart_jsonwebtoken: ^3.4.2
-  device_info_plus: ^12.3.0
-  file_picker: ^10.3.10
+  device_info_plus: ^13.3.0
+  file_picker: ^13.6.3
   fl_chart: ^1.1.1
-  flutter_local_notifications: ^20.0.0
+  flutter_local_notifications: ^23.2.0
   flutter_native_splash: ^2.4.7
   flutter_phoenix: ^1.1.1
   flutter_riverpod: ^3.1.0
-  flutter_secure_storage: ^10.3.4
+  flutter_secure_storage: ^11.2.0
   http: ^1.2.0
   intl: ^0.20.2
   local_auth: ^3.0.0
-  package_info_plus: ^9.0.0
+  package_info_plus: ^10.2.2
   path: ^1.9.1
   path_provider: ^2.1.5
   percent_indicator: ^4.2.5
-  permission_handler: ^12.0.1
+  permission_handler: ^13.1.1
   riverpod_annotation: ^4.0.0
   shared_preferences: ^2.5.4
   sqflite: ^2.4.2
   sqflite_common_ffi: ^2.4.0
   sqlite3_flutter_libs:
-  timezone: ^0.10.1
+  timezone: ^0.11.2
   url_launcher: ^6.3.2
   xml: ^6.6.1
   font_awesome_flutter: ^10.12.0
