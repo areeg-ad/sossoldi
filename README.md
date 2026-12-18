@@ -1,3 +1,6 @@
+> **Flutter 3.38.8 to 3.50.2 upgrade**
+> This fork's `upgrade/flutter-3.50.2` branch upgrades Sossoldi to Flutter 3.50.2 (Dart 3.14.2): dependency majors, Gradle 9.5 / AGP 9.3 / Kotlin 2.4, iOS 15 target, and the code changes the new SDK needed. `flutter analyze` is clean and all 317 tests pass before and after. Details, commit-by-commit steps and what broke are in [UPGRADE.md](UPGRADE.md).
+
 <div align="center">
 
 <img src="./assets/iosicon.png" width="100" alt="Sossoldi icon">

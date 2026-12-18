@@ -69,3 +69,12 @@ Note: Generated Riverpod/Freezed/JsonSerializable files (`.g.dart`, `.freezed.da
 - **`package:material_ui` / `package:cupertino_ui` migration**: Flutter 3.47+ deprecated `package:flutter/material.dart` and `package:flutter/cupertino.dart` in favor of `package:material_ui/material_ui.dart` and `package:cupertino_ui/cupertino_ui.dart`. Applied `dart fix --apply` across `lib/` and `test/` and added `material_ui` and `cupertino_ui` to `pubspec.yaml`.
 - **`ReorderableListView.onReorder` → `onReorderItem`**: Migrated `account_list_page.dart` and `category_list_page.dart` to `onReorderItem` and removed the manual `if (oldIndex < newIndex) newIndex -= 1;` adjustment from `accounts_provider.dart` and `categories_provider.dart` (since `onReorderItem` adjusts `newIndex` automatically).
 - Ran `dart format .` so formatting matches CI requirements.
+
+---
+
+## Verification
+
+- Android: `flutter build apk --debug --flavor default` succeeded; app run on an emulator (dashboard, new transaction, graphs, accounts reorder persisted, import/export screen opens).
+- iOS: `pod install --repo-update` succeeded; debug app launched on the iPhone 16 Pro simulator (onboarding, dashboard, new transaction, graphs, accounts reorder, import/export screen opens). Release/device builds not run.
+- Not run: CSV import/export end to end, physical devices, release builds.
+- Screenshots use the app's demo data (see [`screenshots/`](screenshots/)).
